@@ -1,0 +1,43 @@
+#include <iostream>
+using namespace std;
+class Account {
+public:
+    float balance;
+    virtual void calculateInterest() = 0; 
+};
+
+
+class SavingAccount : public Account {
+public:
+    void calculateInterest() {
+        cout << "Saving Interest: " << balance * 0.05 << endl;
+    }
+};
+
+
+class CurrentAccount : public Account {
+public:
+    void calculateInterest() {
+        cout << "Current Interest: " << balance * 0.02 << endl;
+    }
+};
+
+int main() {
+    SavingAccount s;
+    CurrentAccount c;
+
+    cout << "Enter Saving Account Balance: ";
+    cin >> s.balance;
+    cout << "Enter Current Account Balance: ";
+    cin >> c.balance;
+
+    Account* acc; 
+
+    acc = &s;
+    acc->calculateInterest(); 
+
+    acc = &c;
+    acc->calculateInterest(); 
+
+    return 0;
+}
